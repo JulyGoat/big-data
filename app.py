@@ -3,7 +3,7 @@
 import streamlit as st
 
 from src.config import DATA_DIR, get_artifact_status
-from src.data_loader import ensure_kaggle_data
+from src.data_loader import ensure_kaggle_data, resolve_data_path
 from src.glossary import GDELT_CODEBOOK_REF, GDELT_URL
 
 st.set_page_config(
@@ -95,8 +95,11 @@ with left:
 
 with right:
     st.subheader("📦 Kesiapan File Data & Model")
-    ensure_kaggle_data()
-    status_map = get_artifact_status()
+    try:
+        ensure_kaggle_data()
+    except Exception as e:
+        st.error(f"Gagal mengunduh dataset dari Kaggle: {e}")
+    status_map = get_artifact_status(resolver=resolve_data_path)
     ready_count = sum(1 for v in status_map.values() if v["exists"])
     total_count = len(status_map)
 

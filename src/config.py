@@ -122,8 +122,8 @@ NN_BINARY_COLS = [
 ]
 
 
-def get_artifact_status() -> dict[str, dict]:
-    """Return existence and size status for all expected local artifacts."""
+def get_artifact_status(resolver=None) -> dict[str, dict]:
+    """Return existence and size status for all expected local or Kaggle-cached artifacts."""
     items = {
         "Gold ML v2 Dataset": (GOLD_V2_PATH, True),
         "Monthly Trends Data Mart": (DM_TRENDS_PATH, False),
@@ -135,16 +135,17 @@ def get_artifact_status() -> dict[str, dict]:
     }
     status = {}
     for label, (path, must_be_file) in items.items():
-        exists = path.is_file() if must_be_file else path.exists()
-        if path.is_file():
-            size_bytes = path.stat().st_size
-        elif path.is_dir():
-            size_bytes = sum(f.stat().st_size for f in path.rglob("*") if f.is_file())
+        resolved = resolver(path) if resolver is not None else path
+        exists = resolved.is_file() if must_be_file else resolved.exists()
+        if resolved.is_file():
+            size_bytes = resolved.stat().st_size
+        elif resolved.is_dir():
+            size_bytes = sum(f.stat().st_size for f in resolved.rglob("*") if f.is_file())
         else:
             size_bytes = 0
         size_mb = round(size_bytes / (1024 * 1024), 2)
         status[label] = {
-            "path": str(path),
+            "path": str(resolved),
             "exists": exists,
             "size_mb": size_mb,
         }
