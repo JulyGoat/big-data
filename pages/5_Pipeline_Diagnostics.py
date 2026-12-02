@@ -26,6 +26,7 @@ with c1:
            - **Mengelompokkan kategori langka**: Tokoh yang jarang muncul (`<30` kali) disatukan sebagai `RARE_ACTOR`, tema langka (`<50` kali) menjadi `OTHER_THEME` agar AI tidak mudah bingung.
            - **Anti-Bocoran Masa Depan**: Semua hitungan keramaian isu (`6 jam` / `24 jam terakhir`) hanya melihat berita yang terbit *sebelum* artikel ini muncul.
            - **Menghilangkan Bias Jam Reset GDELT**: Sistem GDELT me-reset hitungan hariannya pukul `00:00 UTC` (`07:00 WIB`). Pada versi v2, ciri jam terbit sengaja dihapus agar AI menilai isi dan momentum berita secara adil, bukan menebak dari jam terbit saja.
+        4. **Tahap 4 — Visualisasi & Simulasi di Streamlit**: Seluruh grafik tren, peta jejaring media, dan simulasi prediksi disajikan secara interaktif langsung di web **Streamlit** (Plotly & PyVis).
         """
     )
 

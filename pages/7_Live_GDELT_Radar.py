@@ -83,7 +83,11 @@ if st.button("🚀 Tarik Konteks 24 Jam Sebelumnya & Prediksi", type="primary"):
     st.subheader("🎯 Hasil Prediksi Peluang Viral")
     m1, m2, m3, m4 = st.columns(4)
     m1.metric("AI 1: CatBoost v2", f"{p_cb*100:.2f}%" if p_cb is not None else "N/A")
-    m2.metric("AI 2: ViralNetV2", f"{p_nn*100:.2f}%" if p_nn is not None else "N/A")
+    m2.metric(
+        "AI 2: Model Multi-Modal MLP",
+        f"{p_nn*100:.2f}%" if p_nn is not None else "N/A",
+        help="Menggunakan IDF-weighted bag-of-embedding untuk judul/tema berkardinalitas tinggi, entity embedding untuk aktor, dan linear projection untuk numerik (yang di-scaling), lalu ketiganya diproses oleh MLP.",
+    )
     m3.metric("Prediksi Gabungan (50-50)", f"{p_blend*100:.2f}%" if p_blend is not None else "N/A")
     m4.metric("Kelipatan vs. Berita Biasa", f"{mult:.1f}x" if mult is not None else "N/A")
 

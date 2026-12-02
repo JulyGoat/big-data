@@ -1,6 +1,6 @@
 # GDELT 2.0 Political News Virality & Cross-Media Amplification Dashboard
 
-Dashboard web lokal berbasis **Streamlit** untuk memvisualisasikan ekosistem berita politik Indonesia (2019–2026) serta melakukan simulasi *early-warning* probabilitas amplifikasi lintas media ($\ge 8$ domain media dalam 24 jam) menggunakan model **Ensemble CatBoost v2 + ViralNetV2 (PyTorch)**.
+Dashboard web lokal berbasis **Streamlit** untuk memvisualisasikan ekosistem berita politik Indonesia (2019–2026) serta melakukan simulasi *early-warning* probabilitas amplifikasi lintas media ($\ge 8$ domain media dalam 24 jam) menggunakan model **Ensemble CatBoost v2 + Model Multi-Modal MLP (PyTorch)**.
 
 ---
 
@@ -14,11 +14,11 @@ Dashboard ini terdiri dari halaman utama (`app.py`) dan 5 modul halaman di `page
    - Distribusi artikel viral berdasarkan kode wilayah (`primary_adm1_code`).
 2. **Early-Warning Simulator (`pages/2_Early_Warning_Simulator.py`)**
    - Simulasi prediksi probabilitas viral ($t = 0$) secara *real-time* dari sampel data uji 2026 maupun input kustom (*what-if*).
-   - Menampilkan skor **CatBoost v2**, **ViralNetV2**, **Ensemble Blend (50-50)**, *risk multiplier* terhadap *baseline* ($0.86\%$), status *alert*, serta penjelasan lokal **SHAP** (Top 12 fitur pendorong).
+   - Menampilkan skor **CatBoost v2**, **Model Multi-Modal MLP**, **Ensemble Blend (50-50)**, *risk multiplier* terhadap *baseline* ($0.86\%$), status *alert*, serta penjelasan lokal **SHAP** (Top 12 fitur pendorong).
 3. **Model Eval & Disagreement (`pages/3_Model_Eval_Disagreement.py`)**
    - Perbandingan metrik out-of-time Test Set 2026 (**PR-AUC**, **ROC-AUC**, **Brier Score**, **LogLoss**).
    - Kurva Precision-Recall, ROC Curve, Reliability Diagram (kalibrasi), dan tabel *decile lift* (`D1–D10`).
-   - **Disagreement Explorer** untuk membedah kasus ketika CatBoost v2 dan ViralNetV2 memiliki selisih prediksi tinggi.
+   - **Disagreement Explorer** untuk membedah kasus ketika CatBoost v2 dan Model Multi-Modal MLP memiliki selisih prediksi tinggi.
 4. **Media Network (`pages/4_Media_Network.py`)**
    - Graf jejaring amplifikasi interaktif (`source_domain` $\rightarrow$ `amplifier_domain`) berbasis **PyVis** dari `datamart_media_network.parquet`.
    - Peringkat Top 12 media pemicu awal dan media pengamplifikasi.

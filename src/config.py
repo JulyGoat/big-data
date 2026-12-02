@@ -133,8 +133,8 @@ def get_artifact_status(resolver=None) -> dict[str, dict]:
         "Media Network Data Mart": (DM_NETWORK_PATH, False),
         "Precomputed Test 2026 Preds": (TEST_PREDS_PATH, True),
         "CatBoost v2 Model": (CB_MODEL_PATH, True),
-        "ViralNetV2 Weights (.pt)": (NN_MODEL_PATH, True),
-        "ViralNetV2 Vocab & Scaler (.pkl)": (NN_ART_PATH, True),
+        "Model Multi-Modal MLP Weights (.pt)": (NN_MODEL_PATH, True),
+        "Model Multi-Modal MLP Vocab & Scaler (.pkl)": (NN_ART_PATH, True),
     }
     status = {}
     for label, (path, must_be_file) in items.items():

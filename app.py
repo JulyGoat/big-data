@@ -35,7 +35,7 @@ st.caption(
 
 st.info(
     "**Apa tujuan dashboard ini?** Setiap hari ada ratusan berita politik terbit, tetapi kurang dari **1 dari 100 berita** yang benar-benar memicu perhatian nasional dan diikuti oleh banyak redaksi lain secara serentak. "
-    "Sistem ini menggabungkan dua model kecerdasan buatan (**CatBoost** + **ViralNetV2**) untuk mendeteksi berita berpotensi viral sejak baru terbit."
+    "Sistem ini menggabungkan dua model kecerdasan buatan (**CatBoost** + **Model Multi-Modal MLP**) untuk mendeteksi berita berpotensi viral sejak baru terbit."
 )
 
 col1, col2, col3, col4 = st.columns(4)

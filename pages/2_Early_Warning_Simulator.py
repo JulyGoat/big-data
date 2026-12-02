@@ -266,9 +266,9 @@ if payload:
         help="Prediksi dari model CatBoost yang menilai kombinasi media, tokoh, momentum, dan kata kunci judul.",
     )
     m2.metric(
-        "AI 2: ViralNetV2 (Analisis Tema & Teks)",
+        "AI 2: Model Multi-Modal MLP",
         f"{p_nn*100:.2f}%" if p_nn is not None else "N/A",
-        help="Prediksi dari model Neural Network PyTorch yang membaca urutan tema GKG dan interaksi fitur secara non-linear.",
+        help="Menggunakan IDF-weighted bag-of-embedding untuk judul/tema berkardinalitas tinggi, entity embedding untuk aktor, dan linear projection untuk numerik (yang di-scaling), lalu ketiganya diproses oleh MLP.",
     )
     m3.metric(
         "Prediksi Gabungan (Rata-rata 50-50)",

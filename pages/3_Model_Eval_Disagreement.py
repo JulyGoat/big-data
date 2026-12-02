@@ -21,7 +21,7 @@ st.set_page_config(page_title="Uji Akurasi & Perbedaan AI", page_icon="📈", la
 st.title("📈 Uji Akurasi Model (Data Tahun 2026) & Perbedaan Pendapat AI")
 st.caption(
     "Menguji seberapa akurat sistem memprediksi berita tahun 2026 yang belum pernah dilihat saat pelatihan, "
-    "serta melihat kapan AI CatBoost dan ViralNetV2 saling melengkapi."
+    "serta melihat kapan AI CatBoost dan Model Multi-Modal MLP saling melengkapi."
 )
 
 df = load_test_predictions()
@@ -46,7 +46,7 @@ with st.expander("💡 Bagaimana cara membaca nilai evaluasi ini? (Penjelasan Si
 y_true = df["is_viral"].values
 models = {
     "AI 1: CatBoost v2": df["prob_cb"].values,
-    "AI 2: ViralNetV2": df["prob_nn"].values,
+    "AI 2: Model Multi-Modal MLP": df["prob_nn"].values,
     "Gabungan (50-50 Ensemble)": df["prob_blend"].values,
 }
 
@@ -150,7 +150,7 @@ st.divider()
 st.subheader("2. Kapan Kedua AI Berbeda Pendapat? (Analisis Saling Melengkapi)")
 st.caption(
     "Setiap titik di bawah ini adalah sebuah berita tahun 2026. Titik yang jauh dari garis putus-putus "
-    "menunjukkan CatBoost dan ViralNetV2 memberikan penilaian peluang viral yang berbeda."
+    "menunjukkan CatBoost dan Model Multi-Modal MLP memberikan penilaian peluang viral yang berbeda."
 )
 
 f1, f2, f3 = st.columns(3)
@@ -161,15 +161,15 @@ with f2:
         "Jenis Perbedaan Pendapat",
         [
             "Semua Perbedaan",
-            "ViralNetV2 Lebih Yakin (Menangkap Isu yang Terlewat CatBoost)",
-            "CatBoost Lebih Tinggi (ViralNetV2 Meredam Alarm Palsu)",
+            "Model Multi-Modal MLP Lebih Yakin (Menangkap Isu yang Terlewat CatBoost)",
+            "CatBoost Lebih Tinggi (Model Multi-Modal MLP Meredam Alarm Palsu)",
         ],
     )
 with f3:
     only_viral = st.checkbox("Tampilkan hanya yang Benar-Benar Viral", value=False)
 
 dis_df = df[df["abs_diff"] >= min_diff].copy()
-if dis_type.startswith("ViralNetV2"):
+if dis_type.startswith("Model Multi-Modal MLP"):
     dis_df = dis_df[dis_df["prob_nn"] > dis_df["prob_cb"]]
 elif dis_type.startswith("CatBoost"):
     dis_df = dis_df[dis_df["prob_cb"] > dis_df["prob_nn"]]
@@ -187,7 +187,7 @@ if not plot_sample.empty:
         hover_data=["source_domain", "primary_actor1_name", "primary_lead_theme", "id_domains_24h", "clean_slug_text"],
         color_discrete_map={"Viral (>=8 media)": "#d62728", "Biasa (<8 media)": "#6baed6"},
         title=f"Peta Perbedaan Skor (Menampilkan {len(plot_sample):,} dari {len(dis_df):,} berita dengan selisih >= {min_diff*100:.0f}%)",
-        labels={"prob_cb": "Skor CatBoost v2", "prob_nn": "Skor ViralNetV2"},
+        labels={"prob_cb": "Skor CatBoost v2", "prob_nn": "Skor Model Multi-Modal MLP"},
         height=440,
     )
     fig_dis.add_shape(type="line", x0=0, y0=0, x1=1, y1=1, line=dict(dash="dash", color="gray"))
@@ -204,7 +204,7 @@ display_cols = {
     "Status": "Kenyataan",
     "id_domains_24h": "Media Peliput (24j)",
     "prob_cb": "Skor CatBoost",
-    "prob_nn": "Skor ViralNetV2",
+    "prob_nn": "Skor Model Multi-Modal MLP",
     "prob_blend": "Skor Gabungan",
     "abs_diff": "Selisih",
 }

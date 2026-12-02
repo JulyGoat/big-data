@@ -267,7 +267,7 @@ FEATURE_GLOSSARY: list[dict[str, str]] = [
         "fitur": "V2Themes",
         "nama_ramah": "Daftar Lengkap Tema Artikel (untuk Neural Network)",
         "kategori": "Tema & Emosi Artikel",
-        "arti": "Rangkaian seluruh label tema dari GDELT GKG (hingga 45 tema) yang dibaca khusus oleh model ViralNetV2 dengan pembobotan IDF.",
+        "arti": "Rangkaian seluruh label tema dari GDELT GKG (hingga 45 tema) yang dibaca khusus oleh Model Multi-Modal MLP menggunakan IDF-weighted bag-of-embedding.",
         "kegunaan": "Membuat Neural Network tetap bisa menangkap sinyal isu meski aktor utamanya baru atau jarang muncul (RARE_ACTOR).",
         "sumber": "GDELT GKG (V2Themes)",
     },
@@ -420,13 +420,13 @@ ML_TERMS_GLOSSARY: list[dict[str, str]] = [
         "cara_baca": "Menghasilkan skor peluang 0%–100% dan dapat dijelaskan per faktor lewat grafik SHAP.",
     },
     {
-        "istilah": "ViralNetV2 (Deep Neural Network / PyTorch)",
-        "arti": "Model jaringan saraf tiruan yang membaca rangkaian tema artikel (V2Themes) dan kata judul secara bersamaan dengan pembobotan kata langka (IDF).",
-        "cara_baca": "Unggul menangkap sinyal dari topik atau aktor langka (RARE_ACTOR) yang sering terlewat oleh model pohon keputusan.",
+        "istilah": "Model Multi-Modal MLP (PyTorch)",
+        "arti": "Model jaringan saraf tiruan multi-modal yang menggabungkan tiga jalur input: (1) IDF-weighted bag-of-embedding untuk judul dan tema yang memiliki banyak variasi/kardinalitas tinggi, (2) entity embedding untuk aktor dan kategori, serta (3) linear projection untuk fitur numerik yang sudah di-scaling. Hasil ketiganya lalu diproses menggunakan MLP.",
+        "cara_baca": "Unggul menangkap pola dari topik, judul, atau aktor langka (RARE_ACTOR) yang sering terlewat oleh model pohon keputusan.",
     },
     {
         "istilah": "Ensemble Blend (Gabungan 50-50)",
-        "arti": "Rata-rata tertimbang (50% CatBoost + 50% ViralNetV2) untuk menggabungkan kekuatan pembacaan tabel/aktor dan pembacaan pola tema teks.",
+        "arti": "Rata-rata tertimbang (50% CatBoost + 50% Model Multi-Modal MLP) untuk menggabungkan kekuatan pembacaan tabel/aktor dan pembacaan pola embedding.",
         "cara_baca": "Terbukti memiliki akurasi peringkat dan kalibrasi terbaik dibanding memakai satu model saja.",
     },
     {

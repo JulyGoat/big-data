@@ -39,7 +39,7 @@ def load_catboost_model() -> CatBoostClassifier | None:
     return _load_catboost_cached()
 
 
-@st.cache_resource(show_spinner="Memuat Model ViralNetV2 (PyTorch)...")
+@st.cache_resource(show_spinner="Memuat Model Multi-Modal MLP (PyTorch)...")
 def _load_nn_bundle_cached() -> tuple[ViralNetV2, dict, torch.device]:
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     with open(NN_ART_PATH, "rb") as f:
