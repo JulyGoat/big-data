@@ -13,6 +13,9 @@ SILVER_PATH = DATA_DIR / "silver_articles_2019_2026.parquet"
 DM_TRENDS_PATH = DATA_DIR / "datamart_monthly_trends.parquet"
 DM_NETWORK_PATH = DATA_DIR / "datamart_media_network.parquet"
 TEST_PREDS_PATH = DATA_DIR / "test_predictions_2026.parquet"
+DOMAIN_LOOKUP_PATH = DATA_DIR / "domain_lookup.parquet"
+VALID_ACTORS_PATH = DATA_DIR / "valid_actors.parquet"
+VALID_THEMES_PATH = DATA_DIR / "valid_themes.parquet"
 
 # Trained Model Artifacts
 CB_MODEL_PATH = DATA_DIR / "catboost_viral_substantive_v2.cbm"

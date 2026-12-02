@@ -3,6 +3,9 @@ data/*
 !data/neural_network/
 data/neural_network/*
 !data/catboost_viral_substantive_v2.cbm
+!data/domain_lookup.parquet
+!data/valid_actors.parquet
+!data/valid_themes.parquet
 !data/neural_network/best_nn_multientity_v2.pt
 !data/neural_network/nn_vocab_scaler_v2.pkl
 
