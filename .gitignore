@@ -1,0 +1,20 @@
+# Abaikan seluruh isi data/ kecuali 3 file model utama (~26 MB)
+data/*
+!data/neural_network/
+data/neural_network/*
+!data/catboost_viral_substantive_v2.cbm
+!data/neural_network/best_nn_multientity_v2.pt
+!data/neural_network/nn_vocab_scaler_v2.pkl
+
+# Abaikan file besar lainnya di luar data/
+*.parquet
+*.zip
+*.csv
+
+# Python environments & caches
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+.streamlit/secrets.toml
