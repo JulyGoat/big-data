@@ -95,43 +95,106 @@ monthly = (
     .sort_values("year_month")
 )
 monthly["viral_rate_pct"] = monthly["viral_articles"] / monthly["total_articles"] * 100
+monthly["viral_rate_ma3"] = monthly["viral_rate_pct"].rolling(3, min_periods=1).mean()
 for h in ["1h", "3h", "6h", "24h"]:
     monthly[f"avg_domains_{h}"] = monthly[f"_w_{h}"] / monthly["total_articles"]
 monthly["avg_tone"] = monthly["_w_tone"] / monthly["total_articles"]
 
-# Chart 1: Volume vs Viral Rate
-fig_vol = make_subplots(specs=[[{"secondary_y": True}]])
-fig_vol.add_trace(
-    go.Bar(
-        x=monthly["year_month"],
-        y=monthly["total_articles"],
-        name="Jumlah Berita Terbit",
-        marker_color="#6baed6",
-        opacity=0.65,
+# Chart 1: Volume vs Viral Rate (2 panel terpisah agar mudah dibaca)
+fig_vol = make_subplots(
+    rows=2,
+    cols=1,
+    shared_xaxes=True,
+    vertical_spacing=0.10,
+    row_heights=[0.52, 0.48],
+    subplot_titles=(
+        "Persentase Berita Viral (>= 8 Media dalam 24 Jam)",
+        "Jumlah Berita Politik Terbit per Bulan",
     ),
-    secondary_y=False,
 )
 fig_vol.add_trace(
     go.Scatter(
         x=monthly["year_month"],
         y=monthly["viral_rate_pct"],
-        name="Persentase Berita Viral (%)",
-        mode="lines+markers",
-        line=dict(color="#d62728", width=2.5),
+        name="Persentase Viral Bulanan",
+        mode="lines",
+        line=dict(color="rgba(255, 99, 99, 0.38)", width=1.5),
+        hovertemplate="%{y:.2f}%<extra>Bulanan</extra>",
     ),
-    secondary_y=True,
+    row=1,
+    col=1,
+)
+fig_vol.add_trace(
+    go.Scatter(
+        x=monthly["year_month"],
+        y=monthly["viral_rate_ma3"],
+        name="Tren Rata-rata 3 Bulan",
+        mode="lines",
+        line=dict(color="#ff4b4b", width=3),
+        hovertemplate="%{y:.2f}%<extra>Rata-rata 3 Bln</extra>",
+    ),
+    row=1,
+    col=1,
+)
+fig_vol.add_hline(
+    y=viral_rate,
+    line_dash="dot",
+    line_color="rgba(255, 255, 255, 0.45)",
+    annotation_text=f"Rata-rata: {viral_rate:.2f}%",
+    annotation_position="top right",
+    row=1,
+    col=1,
+)
+fig_vol.add_trace(
+    go.Bar(
+        x=monthly["year_month"],
+        y=monthly["total_articles"],
+        name="Jumlah Berita Terbit",
+        marker_color="#4da6ff",
+        opacity=0.80,
+        customdata=monthly["viral_articles"],
+        hovertemplate="%{y:,} artikel (%{customdata:,} viral)<extra>Volume</extra>",
+    ),
+    row=2,
+    col=1,
 )
 fig_vol.update_layout(
-    title="Perbandingan Jumlah Berita Politik Bulanan vs. Persentase yang Viral",
+    title="Dinamika Persentase Viral vs. Volume Berita Politik Bulanan",
     hovermode="x unified",
-    height=420,
+    height=540,
+    margin=dict(t=85, b=40, l=65, r=25),
+    legend=dict(orientation="h", yanchor="bottom", y=1.04, xanchor="left", x=0),
 )
-fig_vol.update_yaxes(title_text="Jumlah Artikel per Bulan", secondary_y=False)
-fig_vol.update_yaxes(title_text="Persentase Viral (%)", secondary_y=True)
+fig_vol.update_yaxes(
+    title_text="Persentase Viral",
+    rangemode="tozero",
+    ticksuffix="%",
+    showgrid=True,
+    gridcolor="rgba(255, 255, 255, 0.08)",
+    row=1,
+    col=1,
+)
+fig_vol.update_yaxes(
+    title_text="Jumlah Artikel",
+    rangemode="tozero",
+    showgrid=True,
+    gridcolor="rgba(255, 255, 255, 0.08)",
+    row=2,
+    col=1,
+)
+fig_vol.update_xaxes(showgrid=True, gridcolor="rgba(255, 255, 255, 0.06)", row=1, col=1)
+fig_vol.update_xaxes(
+    title_text="Periode (Bulan / Tahun)",
+    showgrid=True,
+    gridcolor="rgba(255, 255, 255, 0.06)",
+    row=2,
+    col=1,
+)
 st.plotly_chart(fig_vol, use_container_width=True)
 
 st.caption(
-    "Catatan: Batang biru menunjukkan banyaknya berita yang terbit setiap bulan, sedangkan garis merah menunjukkan persentase berita yang berhasil menyebar ke >= 8 media."
+    "Catatan: Panel atas menampilkan persentase berita viral bulanan (garis tipis) beserta tren rata-rata bergerak 3 bulan (garis merah tebal); "
+    "panel bawah menampilkan total artikel politik yang terbit setiap bulan."
 )
 
 c_left, c_right = st.columns(2)

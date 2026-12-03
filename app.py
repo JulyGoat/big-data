@@ -79,7 +79,8 @@ with left:
         3. **Uji Akurasi & Perbedaan AI (`3_Model_Eval_Disagreement`)** — Membandingkan ketepatan kedua model AI pada data tahun 2026, melihat seberapa jujur skor persentasenya, dan menelusuri kasus ketika kedua AI berbeda pendapat.
         4. **Peta Hubungan Media (`4_Media_Network`)** — Melihat jaringan media mana yang sering menjadi pemicu awal dan media mana yang paling sering ikut meliput isu viral yang sama.
         5. **Cara Kerja & Faktor Penting (`5_Pipeline_Diagnostics`)** — Penjelasan sederhana bagaimana data mentah diolah hingga siap diprediksi, serta peringkat ciri berita yang paling memengaruhi keputusan AI.
-        6. **Kamus Istilah & Panduan Fitur (`6_Kamus_dan_Panduan`)** — Kamus lengkap arti seluruh 33 fitur, kode GDELT/CAMEO, dan istilah evaluasi AI yang dirujuk dari [gdeltproject.org](https://gdeltproject.org/).
+        6. **Live Radar GDELT 2.0 (`6_Live_GDELT_Radar`)** — Menarik berita politik terbaru langsung dari *feed* 15-menitan GDELT 2.0 beserta konteks 24 jam sebelumnya untuk prediksi *real-time*.
+        7. **Kamus Istilah & Panduan Fitur (`7_Kamus_dan_Panduan`)** — Kamus lengkap arti seluruh 33 fitur, kode GDELT/CAMEO, dan istilah evaluasi AI yang dirujuk dari [gdeltproject.org](https://gdeltproject.org/).
         """
     )
 
